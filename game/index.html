@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — two-player fighting game</title>
+<style>
+  body { margin: 0; background: #14101f; color: #f3ead8; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 1020px; margin: 0 auto; padding: 18px 14px 28px; }
+  h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: 2px; text-align: center; color: #ffb35c; }
+  p.tag { margin: 0 0 12px; text-align: center; color: #cfc4ae; font-size: 15px; }
+  canvas { display: block; width: 100%; height: auto; border: 3px solid #ffb35c; border-radius: 10px; background: #241a33; }
+  .bar { display: flex; gap: 10px; justify-content: center; margin: 14px 0 10px; flex-wrap: wrap; }
+  button { background: #ffb35c; color: #241a33; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: bold; cursor: pointer; }
+  button.alt { background: #3a2c55; color: #f3ead8; border: 1px solid #ffb35c; }
+  .controls { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 14px; color: #e8dcc2; }
+  .card { background: #241a33; border: 1px solid #4a3a6b; border-radius: 10px; padding: 10px 14px; min-width: 280px; }
+  .card b.p1 { color: #ff8a5c; } .card b.p2 { color: #6fd3ff; }
+  kbd { background: #14101f; border: 1px solid #6b5896; border-bottom-width: 3px; border-radius: 5px; padding: 1px 6px; font-family: monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>EMBER CLASH</h1>
+  <p class="tag">Two fighters, one arena. First to win two rounds takes the match.</p>
+  <canvas id="stage" width="960" height="540"></canvas>
+  <div class="bar">
+    <button id="startBtn" type="button">Start match</button>
+    <button id="cpuBtn" class="alt" type="button">Player 2: Human</button>
+    <button id="rematchBtn" class="alt" type="button">Rematch</button>
+  </div>
+  <div class="controls">
+    <div class="card"><b class="p1">EMBER (Player 1)</b><br>
+      Move <kbd>A</kbd><kbd>D</kbd> · Jump <kbd>W</kbd> · Block <kbd>S</kbd><br>
+      Jab <kbd>F</kbd> · Kick <kbd>G</kbd> · Fireball <kbd>H</kbd> · Dash <kbd>R</kbd></div>
+    <div class="card"><b class="p2">TIDE (Player 2)</b><br>
+      Move <kbd>←</kbd><kbd>→</kbd> · Jump <kbd>↑</kbd> · Block <kbd>↓</kbd><br>
+      Jab <kbd>K</kbd> · Kick <kbd>L</kbd> · Fireball <kbd>;</kbd> · Dash <kbd>.</kbd></div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
