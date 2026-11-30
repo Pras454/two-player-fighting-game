@@ -34,6 +34,39 @@ export function drawArena(ctx, frame) {
   ctx.fillRect(96, 284, 768, 16);
   ctx.fillRect(150, 330, 660, 10);
 
+  // Paper lanterns sway from the beam, each with a warm halo.
+  for (let i = 0; i < 7; i += 1) {
+    const lx = 170 + i * 103 + Math.sin(frame / 26 + i * 1.7) * 3;
+    const ly = 316 + (i % 2) * 10;
+    const halo = ctx.createRadialGradient(lx, ly, 2, lx, ly, 34);
+    halo.addColorStop(0, 'rgba(255, 190, 90, 0.55)');
+    halo.addColorStop(1, 'rgba(255, 150, 60, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(lx, ly, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#191024';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(lx, 300);
+    ctx.lineTo(lx, ly - 12);
+    ctx.stroke();
+    ctx.fillStyle = i % 2 ? '#ff9d5c' : '#ffd98a';
+    ctx.beginPath();
+    ctx.ellipse(lx, ly, 11, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#8a3b2e';
+    ctx.fillRect(lx - 5, ly - 16, 10, 4);
+    ctx.fillRect(lx - 5, ly + 12, 10, 4);
+  }
+
+  ctx.fillStyle = 'rgba(255, 240, 210, 0.85)';
+  for (let i = 0; i < 40; i += 1) {
+    const sx = (i * 137) % ARENA.width;
+    const sy = (i * 61) % 150;
+    ctx.fillRect(sx, sy, 2, 2);
+  }
+
   ctx.fillStyle = '#191024';
   for (let i = 0; i < 90; i += 1) {
     const x = (i * 53) % ARENA.width;
@@ -74,6 +107,10 @@ export function drawFighter(ctx, fighter, frame) {
   const p = fighter.palette;
   const x = fighter.x;
   const groundY = fighter.y;
+  ctx.save();
+  ctx.translate(x, groundY);
+  ctx.scale(1.32, 1.32);
+  ctx.translate(-x, -groundY);
   const bounce = fighter.ko ? 0 : Math.sin(frame / 9 + (fighter.facing > 0 ? 0 : 2)) * 2.5;
   const hipY = groundY - 56 + bounce;
   const chestY = groundY - 96 + bounce;
@@ -94,6 +131,7 @@ export function drawFighter(ctx, fighter, frame) {
     ctx.beginPath();
     ctx.arc(x + f * 56, ARENA.floorY - 14, 11, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
     return;
   }
 
@@ -159,10 +197,36 @@ export function drawFighter(ctx, fighter, frame) {
   ctx.fillStyle = p.belt;
   ctx.fillRect(x + f * 6 - 12, headY - 10, 24, 5);
   ctx.fillRect(x - f * 8, headY - 8, f * -14, 4);
+
+  if (flash) {
+    // Impact starburst at the chest so a landed hit reads at a glance.
+    const ix = x + f * 10;
+    const iy = chestY + 16;
+    ctx.fillStyle = 'rgba(255, 240, 180, 0.95)';
+    ctx.beginPath();
+    for (let i = 0; i < 8; i += 1) {
+      const angle = (i / 8) * Math.PI * 2 + frame / 7;
+      const r = i % 2 ? 12 : 30;
+      const px = ix + Math.cos(angle) * r;
+      const py = iy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
 }
 
 export function drawFireball(ctx, ball, frame) {
   const pulse = 1 + Math.sin(frame / 3) * 0.15;
+  const dir = ball.vx ? Math.sign(ball.vx) : 1;
+  for (let i = 4; i >= 1; i -= 1) {
+    ctx.fillStyle = `rgba(255, 150, 60, ${0.1 + (4 - i) * 0.05})`;
+    ctx.beginPath();
+    ctx.arc(ball.x - dir * i * 15, ball.y + Math.sin(frame / 4 + i) * 3, ball.radius * (1 - i * 0.14), 0, Math.PI * 2);
+    ctx.fill();
+  }
   const glow = ctx.createRadialGradient(ball.x, ball.y, 2, ball.x, ball.y, ball.radius * 2.4 * pulse);
   glow.addColorStop(0, '#fff3c4');
   glow.addColorStop(0.4, '#ffb35c');
