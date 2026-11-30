@@ -29,9 +29,10 @@ export function stageShot(match, scene) {
     tide.roundWins = 0;
     ember.attack = 'kick';
     ember.attackFrame = 12;
-    tide.flash = 0;
+    tide.flash = 6;
     match.spawnFireball(tide);
     match.burst(505, 400, '#ffd98a');
+    match.burst(500, 380, '#ff9d5c');
     return;
   }
   if (scene === 'end') {
